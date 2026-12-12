@@ -56,7 +56,7 @@ html,body{overflow-x:clip}
 .hero{position:relative;isolation:isolate;padding-block:48px 52px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;color:#eef2ff}
 .hero::before,.hero::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw}
 .hero::before{background:radial-gradient(60% 80% at 88% 8%,rgba(63,217,194,.30),transparent 60%),radial-gradient(55% 70% at 8% 100%,rgba(138,160,255,.34),transparent 60%),linear-gradient(135deg,#0a1230,#16206b 62%,#0c4f63)}
-.hero::after{background-image:radial-gradient(rgba(255,255,255,.17) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 92%);mask-image:linear-gradient(to bottom,#000,transparent 92%)}
+.hero::after{background:radial-gradient(40% 55% at 70% 85%,rgba(224,69,123,.22),transparent 65%),radial-gradient(35% 50% at 30% 10%,rgba(139,92,246,.25),transparent 65%)}
 .hero>*{animation:rise .7s ease both}
 .hero>aside{animation-delay:.12s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
@@ -207,10 +207,87 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
 .pbody h3{font-size:1.25rem;margin-bottom:4px}
 .pbody .actions{margin-top:auto;padding-top:18px}
 @media (max-width:900px){.feature,.pgrid{grid-template-columns:1fr}}
+
+[hidden]{display:none!important}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-family:inherit;font-size:.88rem;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:all .15s}
+.chip:hover{color:var(--ink);border-color:var(--accent)}
+.chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.msg{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+.msg h3{font-size:1.3rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields label{display:grid;gap:6px;font-size:.84rem;font-weight:600;color:var(--muted);min-width:0}
+.fields .wide{grid-column:1/-1}
+.fields input,.fields textarea{font-family:inherit;font-size:1rem;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-width:0;resize:vertical}
+.fields input:focus,.fields textarea:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+.fields .bad{border-color:#e5484d}
+.status{margin:14px 0 0;min-height:1.4em;font-size:.92rem;color:var(--teal);font-weight:600}
+.status.err{color:#e5484d}
+@media (max-width:640px){.fields{grid-template-columns:1fr}.msg{padding:22px}}
+
+/* colors */
+:root{--c1:#3a4fe0;--c2:#0b8a7b;--c3:#8b5cf6;--c4:#e8890c;--c5:#e0457b;--c6:#0b8bd9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c1:#8aa0ff;--c2:#3fd9c2;--c3:#b79cff;--c4:#ffb454;--c5:#ff7ab0;--c6:#5cc0ff}}
+:root[data-theme="dark"]{--c1:#8aa0ff;--c2:#3fd9c2;--c3:#b79cff;--c4:#ffb454;--c5:#ff7ab0;--c6:#5cc0ff}
+h2::after{background:linear-gradient(90deg,var(--c1),var(--c3),var(--c5),var(--c4))!important;width:64px!important}
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;z-index:60;background:linear-gradient(90deg,var(--c1),var(--c3),var(--c5),var(--c4));border-radius:0 4px 4px 0}
+.skillgrid .card{--c:var(--c1);border-top:4px solid var(--c)!important}
+.skillgrid .card:nth-child(6n+2){--c:var(--c2)}.skillgrid .card:nth-child(6n+3){--c:var(--c3)}.skillgrid .card:nth-child(6n+4){--c:var(--c4)}.skillgrid .card:nth-child(6n+5){--c:var(--c5)}.skillgrid .card:nth-child(6n+6){--c:var(--c6)}
+.skillgrid .card h3{color:var(--c)}
+.skillgrid .chips li{background:color-mix(in srgb,var(--c) 13%,var(--surface));border-color:color-mix(in srgb,var(--c) 38%,var(--line))}
+.svc:nth-child(1) .ico{background:linear-gradient(135deg,var(--c1),var(--c6))}
+.svc:nth-child(2) .ico{background:linear-gradient(135deg,var(--c2),var(--c6))}
+.svc:nth-child(3) .ico{background:linear-gradient(135deg,var(--c3),var(--c5))}
+.svc:nth-child(4) .ico{background:linear-gradient(135deg,var(--c4),var(--c5))}
+.svc:nth-child(2) .go{color:var(--c2)}.svc:nth-child(3) .go{color:var(--c3)}.svc:nth-child(4) .go{color:var(--c4)}
+.two .card{border-top:4px solid var(--c1)}
+.two .card:nth-child(2){border-top-color:var(--c3)}.two .card:nth-child(3){border-top-color:var(--c4)}.two .card:nth-child(4){border-top-color:var(--c5)}
+.eyebrow{color:var(--c2)}
+section:nth-of-type(3n+2) .eyebrow{color:var(--c3)}section:nth-of-type(3n+3) .eyebrow{color:var(--c5)}
+.hero .eyebrow{color:#6fe7d2!important}
+.typed-line{margin:0 0 14px;font-family:var(--font-mono);font-size:1rem;color:#ffd58a;min-height:1.6em}
+.typed-line #typed{color:#6fe7d2;font-weight:500}
+.caret{display:inline-block;width:2px;height:1.1em;background:#fff;margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+.marquee{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;padding:16px 0;background:var(--surface);border-block:1px solid var(--line)}
+.track{display:flex;gap:12px;width:max-content;animation:slide 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{--c:var(--c1);font-weight:600;font-size:.92rem;padding:8px 18px;border-radius:999px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+.track span:nth-child(6n+2){--c:var(--c2)}.track span:nth-child(6n+3){--c:var(--c3)}.track span:nth-child(6n+4){--c:var(--c4)}.track span:nth-child(6n+5){--c:var(--c5)}.track span:nth-child(6n+6){--c:var(--c6)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding:0 16px}}
+.tl{list-style:none;margin:30px 0 0;padding:0 0 0 26px;position:relative;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--c1),var(--c3),var(--c5),var(--c4),var(--c2))}
+.tl li{position:relative;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--c);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--c)}
+.tl .d{font-family:var(--font-mono);font-size:.82rem;font-weight:500;color:var(--c);padding:3px 0 0 8px}
+.tl h3{font-size:1.05rem;margin-bottom:3px}
+.tl p{margin:0;color:var(--muted);font-size:.93rem}
+@media (max-width:560px){.tl li{grid-template-columns:1fr;gap:2px}}
+.gh{margin-top:34px}
+.gh h3{font-size:1.3rem}
+.ghgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.repo{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:16px;min-width:0;transition:transform .2s}
+.repo:hover{transform:translateY(-3px)}
+.repo b{font-family:var(--font-display);font-size:1.02rem;overflow-wrap:anywhere}
+.repo span{font-size:.88rem;color:var(--muted)}
+.repo .meta{margin-top:auto;display:flex;gap:12px;font-family:var(--font-mono);font-size:.76rem;color:var(--c)}
+.band{margin-block:20px;padding:32px;border-radius:22px;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:radial-gradient(60% 120% at 100% 0%,rgba(255,196,87,.4),transparent 60%),linear-gradient(120deg,#2a3bd0,#8b5cf6 55%,#e0457b)}
+.band h2{font-size:clamp(1.4rem,3vw,1.9rem);color:#fff;max-width:26ch}
+.band h2::after{display:none!important}
+.band p{margin:8px 0 0;color:#f0e9ff}
+.band .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff}
+.band .btn.primary{background:#fff;color:#2a1a7a;border-color:#fff}
+.band .actions{margin:0}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:1.3rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c5));box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+@media (max-width:720px){.totop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 </style>
 
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">Avanish<span>.</span>T</a>
@@ -230,6 +307,7 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
       <p class="open"><i></i>Open to work · BI · Data Analyst · Data Science</p>
       <h1>Avanish Tiwari</h1>
       <p class="role">Business Intelligence Analyst · Data Analyst · Data Science</p>
+      <p class="typed-line">I build <span id="typed">Power BI dashboards</span><i class="caret" aria-hidden="true"></i></p>
       <p class="lead">MCA graduate (2026) who turns raw data into dashboards and models people can act on. I work in Python, SQL, DAX and Power BI, and I build AI-powered web apps with Flask.</p>
       <div class="cta">
         <a class="btn primary" href="Avanish_Tiwari_Resume.pdf" download target="_blank" rel="noopener">Download resume</a>
@@ -244,13 +322,15 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
     <aside class="facts" aria-label="Quick facts">
       <h3>At a glance</h3>
       <dl>
-        <div><dt>49.64<small>M</small></dt><dd>in retail sales analyzed</dd></div>
-        <div><dt>3</dt><dd>projects built end to end</dd></div>
-        <div><dt>7.8</dt><dd>MCA CGPA</dd></div>
-        <div><dt>6<small> mo</small></dt><dd>PySpiders internship</dd></div>
+        <div><dt><span data-to="49.64" data-dec="2">49.64</span><small>M</small></dt><dd>in retail sales analyzed</dd></div>
+        <div><dt><span data-to="3" data-dec="0">3</span></dt><dd>projects built end to end</dd></div>
+        <div><dt><span data-to="7.8" data-dec="1">7.8</span></dt><dd>MCA CGPA</dd></div>
+        <div><dt><span data-to="6" data-dec="0">6</span><small> mo</small></dt><dd>PySpiders internship</dd></div>
       </dl>
     </aside>
   </header>
+
+  <div class="marquee" aria-label="Tools I use"><div class="track"><span>Python</span><span>SQL</span><span>DAX</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span><span>Flask</span><span>SQLite</span><span>Groq API</span><span>Git</span><span>GitHub</span><span>Jupyter</span><span>JavaScript</span><span>Python</span><span>SQL</span><span>DAX</span><span>Power BI</span><span>Tableau</span><span>Excel</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Matplotlib</span><span>Seaborn</span><span>Flask</span><span>SQLite</span><span>Groq API</span><span>Git</span><span>GitHub</span><span>Jupyter</span><span>JavaScript</span></div></div>
 
   <section id="about">
     <div class="about">
@@ -306,8 +386,13 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
   <section id="projects">
     <p class="eyebrow">Projects</p>
     <h2>Things I've built</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="chip on" data-f="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-f="web" aria-pressed="false">AI and web</button>
+      <button type="button" class="chip" data-f="bi" aria-pressed="false">Power BI dashboards</button>
+    </div>
 
-    <article class="feature">
+    <article class="feature" data-cat="web">
       <div class="feature-art">
         <span class="badge">Featured project</span>
         <h3>PlaceTrack Pro</h3>
@@ -332,7 +417,7 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
     </article>
 
     <div class="pgrid">
-      <article class="pcard">
+      <article class="pcard" data-cat="bi">
         <div class="ptop t1">
           <span class="tool">Power BI</span>
           <div class="kpis"><div><b>49.64M</b><i>Sales</i></div><div><b>11.23M</b><i>Profit</i></div><div><b>5K</b><i>Orders</i></div></div>
@@ -351,7 +436,7 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
         </div>
       </article>
 
-      <article class="pcard">
+      <article class="pcard" data-cat="bi">
         <div class="ptop t2">
           <span class="tool">Power BI</span>
           <div class="kpis"><div><b>33M</b><i>Total salary</i></div><div><b>14</b><i>Employees</i></div><div><b>5</b><i>Departments</i></div></div>
@@ -369,6 +454,12 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
         </div>
       </article>
     </div>
+
+    <div class="gh" id="gh" hidden>
+      <h3>Live from my GitHub</h3>
+      <p class="lead" style="margin:4px 0 16px">My latest public repositories, loaded straight from GitHub.</p>
+      <div class="ghgrid" id="ghgrid"></div>
+    </div>
   </section>
 
   <section id="skills">
@@ -384,6 +475,19 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
       <div class="card"><h3>Tools</h3><ul class="chips"><li>Jupyter Notebook</li><li>Git</li><li>GitHub</li></ul></div>
       <div class="card"><h3>Soft skills</h3><ul class="chips"><li>Problem-solving</li><li>Analytical Thinking</li><li>Communication</li><li>Teamwork</li><li>Time Management</li></ul></div>
     </div>
+  </section>
+
+  <section id="journey">
+    <p class="eyebrow">My journey</p>
+    <h2>From B.Sc. to data projects</h2>
+    <ol class="tl">
+      <li style="--c:var(--c1)"><span class="d">2024</span><div><h3>B.Sc. in Computer Science completed</h3><p>Maharaja Chhatrasal Bundelkhand University, Chhatarpur · CGPA 7.4</p></div></li>
+      <li style="--c:var(--c3)"><span class="d">2024</span><div><h3>Started MCA at IPS Academy, Indore</h3><p>Affiliated to RGPV, Bhopal · CGPA 7.8 at completion</p></div></li>
+      <li style="--c:var(--c4)"><span class="d">Jul 2026</span><div><h3>Data Science and Data Analyst Intern at PySpiders</h3><p>Python, SQL, Pandas, Power BI, Tableau and machine learning in practice</p></div></li>
+      <li style="--c:var(--c6)"><span class="d">Oct 2026</span><div><h3>Deloitte Data Analytics Job Simulation</h3><p>Practical tasks in data analysis and forensic technology, via Forage</p></div></li>
+      <li style="--c:var(--c5)"><span class="d">2026</span><div><h3>Google Student Ambassador and three projects</h3><p>PlaceTrack Pro and two Power BI dashboards built</p></div></li>
+      <li style="--c:var(--c2)"><span class="d">Dec 2026</span><div><h3>MCA graduate, open to work</h3><p>Looking for Business Intelligence, Data Analyst and Data Science roles</p></div></li>
+    </ol>
   </section>
 
   <section id="education">
@@ -409,6 +513,18 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
     </figure>
   </section>
 
+  <section class="band" aria-label="Call to action">
+    <div>
+      <h2>Need a data analyst who builds dashboards and apps?</h2>
+      <p>I'm available now. Message me and I'll reply quickly.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="mailto:avanishtiwari787@gmail.com?subject=Opportunity%20for%20Avanish">Email me</a>
+      <a class="btn" href="https://wa.me/919294583276?text=Hi%20Avanish%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="Avanish_Tiwari_Resume.pdf" download target="_blank" rel="noopener">Resume</a>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="contact">
       <div>
@@ -426,6 +542,20 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
         <li><span class="k">Location</span><span class="v">Bengaluru, Karnataka</span></li>
       </ul>
     </div>
+    <form class="msg" id="msgform" novalidate>
+      <h3>Send me a message</h3>
+      <p class="lead" style="margin:6px 0 18px">Write your message here. It opens in your email app or WhatsApp, ready to send.</p>
+      <div class="fields">
+        <label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" placeholder="Priya Sharma" required></label>
+        <label for="f-company">Company or role (optional)<input id="f-company" name="company" type="text" placeholder="Hiring for Data Analyst"></label>
+        <label for="f-msg" class="wide">Message<textarea id="f-msg" name="message" rows="4" placeholder="Hi Avanish, we would like to talk about..." required></textarea></label>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="send-mail">Send by email</button>
+        <button class="btn" type="button" id="send-wa">Send on WhatsApp</button>
+      </div>
+      <p class="status" id="msg-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
   <footer>© 2026 Avanish Tiwari · Business Intelligence and Data Analyst · <a href="https://www.instagram.com/avanish_tiwari_01/" target="_blank" rel="noopener">Instagram</a></footer>
@@ -437,6 +567,7 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
   <a href="#skills"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Skills</a>
   <a href="#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Contact</a>
 </nav>
+<a class="totop" id="totop" href="#top" aria-label="Back to top">↑</a>
 
 <script>
 (function(){
@@ -453,6 +584,95 @@ img.avatar{width:140px;height:140px;object-fit:cover;object-position:center;disp
       try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
     });
   });
+
+  /* remember the chosen theme */
+  try{var saved=localStorage.getItem('theme');if(saved)root.setAttribute('data-theme',saved)}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){try{localStorage.setItem('theme',root.getAttribute('data-theme'))}catch(e){}});
+
+  /* project filter */
+  var chips=document.querySelectorAll('.chip');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.getAttribute('data-f');
+    chips.forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+    document.querySelectorAll('[data-cat]').forEach(function(card){card.hidden=!(f==='all'||card.getAttribute('data-cat')===f)});
+  })});
+
+  /* contact form: opens the email app or WhatsApp with the message filled in */
+  var EMAIL='avanishtiwari787@gmail.com',WA='919294583276';
+  var nameEl=document.getElementById('f-name'),coEl=document.getElementById('f-company'),msgEl=document.getElementById('f-msg'),st=document.getElementById('msg-status');
+  function build(){
+    var n=nameEl.value.trim(),m=msgEl.value.trim(),c=coEl.value.trim(),ok=true;
+    [nameEl,msgEl].forEach(function(el){var bad=!el.value.trim();el.classList.toggle('bad',bad);if(bad)ok=false});
+    if(!ok){st.className='status err';st.textContent='Please add your name and a message first.';return null}
+    var text='Hi Avanish,\n\n'+m+'\n\nRegards,\n'+n+(c?'\n'+c:'');
+    return {subject:'Portfolio enquiry from '+n,text:text};
+  }
+  function go(url,blank){var a=document.createElement('a');a.href=url;if(blank){a.target='_blank';a.rel='noopener'}document.body.appendChild(a);a.click();a.remove()}
+  document.getElementById('send-mail').addEventListener('click',function(){
+    var d=build();if(!d)return;
+    st.className='status';st.textContent='Opening your email app. If nothing opens, write to '+EMAIL+'.';
+    go('mailto:'+EMAIL+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.text));
+  });
+  document.getElementById('send-wa').addEventListener('click',function(){
+    var d=build();if(!d)return;
+    st.className='status';st.textContent='Opening WhatsApp with your message ready to send.';
+    go('https://wa.me/'+WA+'?text='+encodeURIComponent(d.text),true);
+  });
+  document.getElementById('msgform').addEventListener('submit',function(e){e.preventDefault()});
+
+  /* scroll progress bar and back to top */
+  var bar=document.getElementById('progress'),top_=document.getElementById('totop');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight,y=window.scrollY||h.scrollTop;
+    bar.style.width=(max>0?Math.min(100,y/max*100):0)+'%';
+    top_.classList.toggle('show',y>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* count-up numbers in "At a glance" */
+  if(!still){document.querySelectorAll('[data-to]').forEach(function(el){
+    var to=parseFloat(el.getAttribute('data-to')),dec=parseInt(el.getAttribute('data-dec')||'0',10),t0=null,dur=1400;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step);else el.textContent=to.toFixed(dec)}
+    requestAnimationFrame(step);
+  })}
+
+  /* typing animation */
+  var words=['Power BI dashboards','SQL and Python analysis','machine learning models','AI-powered web apps'],tEl=document.getElementById('typed');
+  if(!still&&tEl){
+    var wi=0,ci=0,del=false;
+    (function tick(){
+      var w=words[wi];
+      tEl.textContent=w.slice(0,ci);
+      if(!del&&ci<w.length){ci++;setTimeout(tick,70)}
+      else if(!del){del=true;setTimeout(tick,1400)}
+      else if(ci>0){ci--;setTimeout(tick,35)}
+      else{del=false;wi=(wi+1)%words.length;setTimeout(tick,300)}
+    })();
+  }
+
+  /* live repositories from GitHub (works on the published site; hides itself if blocked or offline) */
+  (function(){
+    var box=document.getElementById('gh'),grid=document.getElementById('ghgrid');
+    if(!box||!window.fetch)return;
+    fetch('https://api.github.com/users/avanishtiwari1/repos?sort=updated&per_page=30',{headers:{'Accept':'application/vnd.github+json'}})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(list){
+        var repos=list.filter(function(r){return !r.fork&&r.name.toLowerCase()!=='avanishtiwari1.github.io'}).slice(0,6);
+        if(!repos.length)return;
+        var cols=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
+        repos.forEach(function(r,i){
+          var a=document.createElement('a');a.className='repo';a.href=r.html_url;a.target='_blank';a.rel='noopener';a.style.setProperty('--c',cols[i%6]);
+          var b=document.createElement('b');b.textContent=r.name;
+          var d=document.createElement('span');d.textContent=r.description||'Public repository on GitHub';
+          var m=document.createElement('div');m.className='meta';
+          m.textContent=[r.language||'Code','★ '+r.stargazers_count].join('  ·  ');
+          a.appendChild(b);a.appendChild(d);a.appendChild(m);grid.appendChild(a);
+        });
+        box.hidden=false;
+      }).catch(function(){});
+  })();
 })();
 </script>
 
